@@ -90,6 +90,7 @@ footer .fine{flex-basis:100%;font-size:14px;color:var(--muted)}
 .case summary:focus-visible{outline:3px solid #3A7BD5;outline-offset:-3px;border-radius:24px}
 .case .lead{flex:999 1 420px;display:flex;flex-direction:column;gap:8px}
 .case .co{font-size:14px;font-weight:600}
+.case .sub{margin:0;font-size:17px;line-height:1.45;max-width:520px}
 .case h3{margin:0;font-size:clamp(24px,3vw,32px);line-height:1.1;font-weight:800;text-wrap:balance}
 .case .nums{flex:1 1 360px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
 .case .nums div{background:rgba(255,255,255,.55);border:2px solid #15161A;border-radius:16px;padding:12px 14px;color:#15161A}
@@ -121,7 +122,7 @@ footer .fine{flex-basis:100%;font-size:14px;color:var(--muted)}
 
 <nav aria-label="Main">
 <a class="name" href="#top" id="top">Sayali Sheode</a>
-<div class="links"><a href="#case-studies">Case studies</a><a href="#skills">Skills</a><a href="#experience">Experience</a><a href="#projects">Projects</a><a href="https://www.linkedin.com/in/sayalisheode" target="_blank" rel="noopener">LinkedIn</a><a href="https://github.com/sayalisheode01" target="_blank" rel="noopener">GitHub</a></div>
+<div class="links"><a href="#experience">Experience</a><a href="#case-studies">Case studies</a><a href="#skills">Skills</a><a href="#projects">Projects</a><a href="https://www.linkedin.com/in/sayalisheode" target="_blank" rel="noopener">LinkedIn</a><a href="https://github.com/sayalisheode01" target="_blank" rel="noopener">GitHub</a></div>
 </nav>
 
 <div class="row">
@@ -146,12 +147,33 @@ footer .fine{flex-basis:100%;font-size:14px;color:var(--muted)}
 <div class="tile stat"><b>−60%</b><span>developer escalations in two months with a triage tool</span><small>Workday</small></div>
 </section>
 
+<section class="row" id="experience">
+<div class="tile exp">
+<div class="exp-head">
+<h2>Experience</h2>
+<div class="tabs" role="tablist" aria-label="Companies" id="tabs"></div>
+</div>
+<div role="tabpanel" id="panel" aria-live="polite">
+<div class="when" id="when">2026 – now · Seattle</div>
+<div class="role" id="role">Technical PM, Community Health Plan of Washington</div>
+<p class="what" id="what">Lead CHPW Connect, the platform care teams and partners use to coordinate care for Medicaid and Medicare members.</p>
+<ul id="wins"></ul>
+</div>
+</div>
+<div class="tile tools lilac">
+<div class="label" style="color:inherit">Education</div>
+<div class="edu" style="margin-top:0"><b>MS, Computer Engineering</b><br>Wright State University</div>
+<div class="edu" style="margin-top:0"><b>AI-Driven Product Strategy</b><br>Kellogg School of Management (2026)</div>
+<div class="edu" style="margin-top:0"><b>Google AI Professional Certificate</b><br>2026</div>
+</div>
+</section>
+
 <h2 class="section-title" id="case-studies">Case studies</h2>
 <p class="intro">Three problems, how I worked through them, and what changed. Open one to read the story.</p>
 
 <details class="tile case mint" id="case-campaigns">
 <summary>
-<div class="lead"><span class="co">Workday · Platform at scale</span><h3>Rebuilt a campaigns engine that crashed at 100K items, so it could send 10M.</h3></div>
+<div class="lead"><span class="co">Workday · Platform at scale</span><h3>From crashing at 100K to 10M in 30 minutes</h3><p class="sub">Rebuilding Workday's campaigns engine for enterprise scale.</p></div>
 <div class="nums">
 <div><b>10M items</b><span>in 30 min, vs. a 7M-in-24h target</span></div>
 <div><b>99% → ~0</b><span>wasted reminder checks</span></div>
@@ -163,19 +185,19 @@ footer .fine{flex-basis:100%;font-size:14px;color:var(--muted)}
 <div class="body">
 <div><h4>The problem</h4><p>Workday Learning's campaigns engine sent scheduled learning to large audiences. Every customer had their own deployment, and any run over 100,000 items crashed it. Reminders checked hundreds of thousands of triggers every two hours and sent about 1% of them. Performance came out as a top-three problem in a three-day inception workshop I ran with PM, engineering, design and partner teams.</p></div>
 <div><h4>What I did</h4><ul>
+<li>Interviewed Learning admins to understand where campaigns broke down for them.</li>
 <li>Learned the legacy system end to end with engineers before proposing anything, including Kafka, partitioning and horizontal scaling.</li>
 <li>Set hard limits up front: 7M items in 24 hours, with SLAs and failure scenarios.</li>
 <li>Pressure-tested the design at 5M and 10M. Those limits showed an early Redis prototype wouldn't hold, and engineering moved to an event-driven Kafka design.</li>
 <li>Made observability a requirement from day one: delivery status, failure rates and resends.</li>
 </ul></div>
 <div><h4>Result</h4><p>10M items reached 1M+ users in 30 minutes, against a target of 7M in 24 hours. System failures dropped to zero. Reminders went event-driven, so wasted checks fell from 99% to near zero. The engine became the base for learning, email and marketing campaigns across Workday.</p></div>
-<div class="wide status-note"><b>My role vs. engineering's:</b> I defined the problem precisely enough for engineering to pick the right architecture: the limits, SLAs and failure cases. Engineering designed and built it.</div>
 </div>
 </details>
 
 <details class="tile case sky" id="case-commerce">
 <summary>
-<div class="lead"><span class="co">Truveta · 0 → 1</span><h3>Turned two years of manual billing into Truveta's commerce platform.</h3></div>
+<div class="lead"><span class="co">Truveta · 0 → 1</span><h3>Goodbye, four-hour billing meetings</h3><p class="sub">Turning two years of manual billing into Truveta's commerce platform.</p></div>
 <div class="nums">
 <div><b>4 hr → 30 min</b><span>billing reviews, every two weeks</span></div>
 <div><b>150+</b><span>customers on the platform</span></div>
@@ -198,7 +220,7 @@ footer .fine{flex-basis:100%;font-size:14px;color:var(--muted)}
 
 <details class="tile case pink" id="case-ai">
 <summary>
-<div class="lead"><span class="co">Truveta · Generative AI</span><h3>Let researchers query clinical data in plain English, and caught where the AI wasn't ready.</h3></div>
+<div class="lead"><span class="co">Truveta · Generative AI</span><h3>Plain English in, clinical cohorts out</h3><p class="sub">Letting researchers query clinical data in plain English, and catching where the AI wasn't ready.</p></div>
 <div class="nums">
 <div><b>5</b><span>researchers using the CLI</span></div>
 <div><b>5 more</b><span>customers said they would use it</span></div>
@@ -217,73 +239,50 @@ footer .fine{flex-basis:100%;font-size:14px;color:var(--muted)}
 </ul></div>
 <div><h4>The AI quality call</h4><p>In early-adopter testing, simple cohorts came out right, but complex ones failed (several code sets, demographics, mother–child studies). With engineering and applied science I traced it to <b>missing grounding, not a weak model</b>: the AI didn't know our schema, syntax or how records relate. We set the direction (give the model that context, a retrieval problem) and defined evals: what a correct cohort looks like, which failures are unacceptable, and the accuracy bar before wider release.</p></div>
 <div><h4>Why it mattered</h4><p>A wrong cohort means wrong research conclusions. In healthcare, the AI has to clear a much higher bar than a consumer app before anyone relies on it.</p></div>
-<div class="wide status-note"><b>Status:</b> the CLI shipped to early adopters. The MCP layer and evals were in scoping when I left; the grounding diagnosis set engineering's direction.</div>
 </div>
 </details>
 
-<h2 class="section-title" id="skills">Skills, with proof</h2>
-<p class="intro">Each skill links to where I used it.</p>
+<h2 class="section-title" id="skills">Skills</h2>
 <section class="proof">
 <div class="tile">
 <h3>Platforms and scale</h3>
 <ul>
-<li><b>Event-driven systems, Kafka</b><span>Campaigns engine: 10M items in 30 minutes. <a href="#case-campaigns">Case study</a></span></li>
-<li><b>API-first architecture</b><span>Workday e-signature: proposed an API-first rebuild so customers could bring their own vendor; leadership approved.</span></li>
-<li><b>Observability</b><span>Built a triage dashboard that showed most e-sign issues came from our own API, not the vendors.</span></li>
+<li><b>Event-driven systems, Kafka</b><span>Workday · 10M items in 30 min · <a href="#case-campaigns">Case study</a></span></li>
+<li><b>API-first architecture</b><span>Workday e-signature</span></li>
+<li><b>Observability</b><span>Workday triage dashboard</span></li>
 </ul>
 </div>
 <div class="tile">
 <h3>Self-serve and identity</h3>
 <ul>
-<li><b>SSO with Auth0 (SAML, OIDC)</b><span>70% fewer engineering requests for SSO setup.</span></li>
-<li><b>Admin self-serve</b><span>Engineering admin requests went from 4–5 a week to 1–2 a month.</span></li>
-<li><b>Onboarding automation</b><span>New-customer setup went from 2 weeks and 5 teams to 1 day and one trigger.</span></li>
+<li><b>SSO with Auth0 (SAML, OIDC)</b><span>Truveta · 70% fewer setup requests</span></li>
+<li><b>Admin self-serve</b><span>Truveta · 4–5 requests a week → 1–2 a month</span></li>
+<li><b>Onboarding automation</b><span>Truveta · 2 weeks → 1 day</span></li>
 </ul>
 </div>
 <div class="tile">
 <h3>AI products</h3>
 <ul>
-<li><b>Grounding and evals</b><span>Found an AI accuracy problem was missing context, not the model, and defined the quality bar. <a href="#case-ai">Case study</a></span></li>
-<li><b>MCP and developer tools</b><span>Shipped a CLI to researchers; scoped an MCP natural-language layer.</span></li>
-<li><b>RAG and evals, hands-on</b><span>Building Huginn, with cited answers and an eval set. <a href="#projects">Project</a></span></li>
+<li><b>LLM grounding and evals</b><span>Truveta · <a href="#case-ai">Case study</a></span></li>
+<li><b>MCP and developer tools</b><span>Truveta research CLI</span></li>
+<li><b>RAG, hands-on</b><span>Huginn · <a href="#projects">Project</a></span></li>
 </ul>
 </div>
 <div class="tile">
 <h3>Product judgment</h3>
 <ul>
-<li><b>0 → 1 platform strategy</b><span>Built Truveta's commerce platform from scratch. <a href="#case-commerce">Case study</a></span></li>
-<li><b>Sizing before building</b><span>Data showed only 7 customers had a rare compliance need, so we handled it by hand instead of building a complex workflow.</span></li>
-<li><b>Prioritizing with numbers</b><span>Found offboarded customers' resources still running and costing money every month; scored the fix and got it prioritized over my own roadmap.</span></li>
+<li><b>0 → 1 platform strategy</b><span>Truveta commerce · <a href="#case-commerce">Case study</a></span></li>
+<li><b>Sizing before building</b><span>Truveta offboarding · the answer was 7 customers</span></li>
+<li><b>Prioritizing with data</b><span>Truveta · found a silent monthly cost leak</span></li>
 </ul>
 </div>
 <div class="tile">
 <h3>Alignment and influence</h3>
 <ul>
-<li><b>Facilitation</b><span>Ran a three-day inception workshop that aligned PM, engineering, design and partners on the top three problems.</span></li>
-<li><b>Customer discovery</b><span>Customer interviews led to Workday's Audience Builder; early adopters grew from 5 to 25 customers.</span></li>
-<li><b>Making the case to leadership</b><span>Got approval to pause legacy feature work so the new builder could ship.</span></li>
+<li><b>Facilitation</b><span>Workday · 3-day inception workshop</span></li>
+<li><b>Customer discovery</b><span>Workday Audience Builder · 5 → 25 early adopters</span></li>
+<li><b>Handling pushback</b><span>Truveta · won peer PMs over with customer data</span></li>
 </ul>
-</div>
-</section>
-
-<section class="row" id="experience" style="margin-top:28px">
-<div class="tile exp">
-<div class="exp-head">
-<h2>Experience</h2>
-<div class="tabs" role="tablist" aria-label="Companies" id="tabs"></div>
-</div>
-<div role="tabpanel" id="panel" aria-live="polite">
-<div class="when" id="when">2026 – now · Seattle</div>
-<div class="role" id="role">Technical PM, Community Health Plan of Washington</div>
-<p class="what" id="what">Lead CHPW Connect, the platform care teams and partners use to coordinate care for Medicaid and Medicare members.</p>
-<ul id="wins"></ul>
-</div>
-</div>
-<div class="tile tools lilac">
-<div class="label" style="color:inherit">Education</div>
-<div class="edu" style="margin-top:0"><b>MS, Computer Engineering</b><br>Wright State University</div>
-<div class="edu" style="margin-top:0"><b>AI-Driven Product Strategy</b><br>Kellogg School of Management (2026)</div>
-<div class="edu" style="margin-top:0"><b>Google AI Professional Certificate</b><br>2026</div>
 </div>
 </section>
 
