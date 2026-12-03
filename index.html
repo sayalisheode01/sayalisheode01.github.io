@@ -76,6 +76,8 @@ h2{margin:0;font-size:28px;font-weight:800;line-height:1.1}
 .section-title{margin:28px 0 0;font-size:32px}
 .proj{flex:2 1 420px;min-height:220px}
 .proj.small{flex:1 1 260px}
+.ravens .proj{flex:1 1 420px}
+.proj.later{flex:0 1 584px;min-height:0}
 .tag{align-self:flex-start;font-size:13px;font-weight:600;padding:5px 12px;border-radius:999px;border:2px solid var(--line)}
 .tag.solid{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 .pname{font-size:clamp(26px,3vw,36px);font-weight:800;line-height:1.1}
@@ -290,18 +292,29 @@ footer .fine{flex-basis:100%;font-size:14px;color:var(--muted)}
 </section>
 
 <h2 class="section-title" id="projects">Things I'm building</h2>
-<section class="row">
+<p class="intro">Two ravens, one idea: catch up fast, then remember what matters.</p>
+<section class="row ravens">
 <div class="tile proj pink">
-<span class="tag solid">Building now</span>
+<span class="tag solid">Building now · Thought</span>
 <span class="pname">Huginn</span>
 <span class="myth">Every morning, Odin sent two ravens across the world: <b>Huginn</b> (Thought) and <b>Muninn</b> (Memory). By nightfall they were back on his shoulders, telling him everything that had happened.</span>
 <span>Huginn does the same for AI news. It flies out to trusted sources and comes back with what you need to know, with receipts.</span>
 <span class="label" style="margin-top:auto;color:inherit">RAG · Evals · LLM-as-judge · Demo coming soon</span>
 </div>
-<div class="tile proj small sky">
-<span class="tag">Up next</span>
+<div class="tile proj lilac">
+<span class="tag">Coming next · Memory</span>
+<span class="pname">Muninn</span>
+<span class="myth">In the old poems, Odin worries that Huginn might not come back. But he worries more for Muninn.</span>
+<span>Catching up is only half the job; the other half is remembering. Muninn keeps what Huginn taught you: a library of your saved paths, quick recall checks, and reviews spaced out so the important parts stick.</span>
+<span class="label" style="margin-top:auto;color:inherit">Spaced repetition · Saved library · Builds on Huginn's sources</span>
+</div>
+</section>
+<section class="row">
+<div class="tile proj sky later">
+<span class="tag">Planned</span>
 <span class="pname">API Change Watcher</span>
-<span>A vendor ships a breaking change. It checks your integrations and drafts the ticket for your approval.</span>
+<span>A vendor ships a breaking change. It checks your integrations and drafts the ticket for your approval. Same engine as Huginn, pointed at API changelogs.</span>
+<span class="label" style="margin-top:auto;color:inherit">Agents · MCP · Human approval</span>
 </div>
 </section>
 
